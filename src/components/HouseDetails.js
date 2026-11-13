@@ -1,12 +1,14 @@
 import React, {useState} from 'react';
 import { Image, StyleSheet, Dimensions, View, Text, Button, Modal, Pressable } from 'react-native';
 
-price = 5,418;
+const price = 5418;
 
 export default function DisplayDetails() {
+    const [popupVisible, setPopupVisible] = useState(false);
+
     return (
         <View style={styles.container}>
-            <Image source={require('/assets/house_image.jpg')} style={styles.image} accessibilityIgnoresInvertColors />
+            <Image source={require('../../assets/house_image.jpg')} style={styles.image} accessibilityIgnoresInvertColors />
             <View style={styles.details}>
                 <Text style={styles.address}>
                     1600 Pennsylvania Avenue NW, Washington, DC 20500
