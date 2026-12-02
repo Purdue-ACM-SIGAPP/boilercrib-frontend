@@ -1,22 +1,34 @@
-import React, { createContext, useContext, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { setAuthToken } from "../api/client";
 
 const SessionContext = createContext(null);
 
 /**
- * In-memory session: just the Boiler Rooms profile id (api/User).
- * There is no token — the API is open and accounts are created from the login screen.
+ * In-memory session: the signed-in user's id and their JWT from api/User/login (or sign-up).
+ * The token is handed to the API client, which sends it as `Authorization: Bearer <token>`.
  */
 export function SessionProvider({ children }) {
-  const [userId, setUserId] = useState(null);
+  const [session, setSession] = useState({ userId: null, token: null });
+
+  const signIn = useCallback((userId, token = null) => {
+    setAuthToken(token); // before the next render, so requests made right after sign-in carry it
+    setSession({ userId, token });
+  }, []);
+
+  const signOut = useCallback(() => {
+    setAuthToken(null);
+    setSession({ userId: null, token: null });
+  }, []);
 
   const value = useMemo(
     () => ({
-      userId,
-      setUserId,
-      signIn: setUserId,
-      signOut: () => setUserId(null),
+      userId: session.userId,
+      token: session.token,
+      setUserId: (userId) => setSession((prev) => ({ ...prev, userId })),
+      signIn,
+      signOut,
     }),
-    [userId]
+    [session, signIn, signOut]
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
