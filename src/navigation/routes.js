@@ -5,6 +5,8 @@ const ROUTES = {
   LOGIN: "Login",
   SIGNUP: "Signup",
   NOT_FOUND: "NotFound",
+  BUG_REPORT: "BugReport",
+  BUG_REPORT_SUBMITTED: "BugReportSubmitted",
 
   // Tabs. News and Buildings are stacks; Map and Profile are single screens.
   NEWS_TAB: "NewsTab",

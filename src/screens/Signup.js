@@ -33,9 +33,10 @@ export default function SignupScreen({ navigation }) {
     setErrors(nextErrors);
     if (Object.values(nextErrors).some(Boolean)) return;
 
-    const user = await submit({ username, name, password: form.password });
-    if (user?.id) {
-      signIn(user.id);
+    // The API replies { token, user }
+    const result = await submit({ username, name, password: form.password });
+    if (result?.user?.id) {
+      signIn(result.user.id, result.token);
       navigation.navigate(ROUTES.TABS, { screen: ROUTES.NEWS_TAB });
     }
   };
