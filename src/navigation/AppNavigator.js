@@ -15,6 +15,8 @@ import EventDetailScreen from "../screens/EventDetail";
 import EventFormScreen from "../screens/EventForm";
 import ProfileScreen from "../screens/Profile";
 import NotFoundScreen from "../screens/NotFound";
+import BugReportFormScreen from "../screens/BugReportForm";
+import BugReportSubmittedScreen from "../screens/BugReportSubmitted";
 import { colors, sizes } from "../theme";
 
 const Root = createStackNavigator();
@@ -99,6 +101,8 @@ const linking = {
       },
       [ROUTES.LOGIN]: "login",
       [ROUTES.SIGNUP]: "signup",
+      [ROUTES.BUG_REPORT]: "bug-report",
+      [ROUTES.BUG_REPORT_SUBMITTED]: "bug-report/submitted",
       [ROUTES.NOT_FOUND]: "*",
     },
   },
@@ -115,6 +119,12 @@ export default function AppNavigator() {
         <Root.Screen name={ROUTES.TABS} component={MainTabs} options={{ title: "Boiler Rooms" }} />
         <Root.Screen name={ROUTES.LOGIN} component={LoginScreen} options={{ title: "Log in" }} />
         <Root.Screen name={ROUTES.SIGNUP} component={SignupScreen} options={{ title: "Sign up" }} />
+        <Root.Screen name={ROUTES.BUG_REPORT} component={BugReportFormScreen} options={{ title: "Report a bug" }} />
+        <Root.Screen
+          name={ROUTES.BUG_REPORT_SUBMITTED}
+          component={BugReportSubmittedScreen}
+          options={{ title: "Report submitted", gestureEnabled: false }}
+        />
         <Root.Screen name={ROUTES.NOT_FOUND} component={NotFoundScreen} options={{ title: "Not found" }} />
       </Root.Navigator>
     </NavigationContainer>

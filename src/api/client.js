@@ -1,9 +1,45 @@
 import axios from "axios";
+import { Platform } from "react-native";
+import Constants from "expo-constants";
 import { API_BASE_URL } from "@env";
 
+const API_PORT = 5128;
+
+/**
+ * Where the backend is. Uses API_BASE_URL from .env when it's set to a real address.
+ * When it's blank (or localhost, which on a phone means the phone itself), the app
+ * talks to the backend on the same computer that's serving it through Expo, so Expo Go
+ * works on any WiFi without looking up your IP.
+ */
+function resolveBaseUrl() {
+  const configured = (API_BASE_URL || "").trim().replace(/\/+$/, "");
+  const isLocalhost = /\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(configured);
+  if (configured && !(isLocalhost && Platform.OS !== "web")) return configured;
+
+  const hostUri = Constants.expoConfig?.hostUri ?? Constants.expoGoConfig?.debuggerHost;
+  const host = hostUri?.split(":")[0];
+  if (host && Platform.OS !== "web") return `http://${host}:${API_PORT}`;
+
+  return configured || `http://localhost:${API_PORT}`;
+}
+
+export const API_URL = resolveBaseUrl();
+
 const client = axios.create({
-  baseURL: `${API_BASE_URL}/api`,
+  baseURL: `${API_URL}/api`,
   timeout: 15000,
+});
+
+// Set by SessionContext on sign-in/out; sent as a Bearer token on every request.
+let authToken = null;
+
+export function setAuthToken(token) {
+  authToken = token || null;
+}
+
+client.interceptors.request.use((config) => {
+  if (authToken) config.headers.Authorization = `Bearer ${authToken}`;
+  return config;
 });
 
 function messageFor(error) {

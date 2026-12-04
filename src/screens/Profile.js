@@ -36,6 +36,7 @@ export default function ProfileScreen({ navigation }) {
     { title: "Map", icon: "map-marker-outline", onPress: () => navigation.navigate(ROUTES.MAP) },
     { title: "Buildings", icon: "office-building-outline", onPress: () => navigation.navigate(ROUTES.BUILDINGS_TAB) },
     { title: "News & events", icon: "newspaper-variant-outline", onPress: () => navigation.navigate(ROUTES.NEWS_TAB) },
+    { title: "Report a bug", icon: "bug-outline", onPress: () => navigation.navigate(ROUTES.BUG_REPORT) },
   ];
 
   // Editing keeps the account's username and password as they were created.
